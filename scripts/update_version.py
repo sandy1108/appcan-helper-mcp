@@ -74,7 +74,7 @@ def main():
         
         print(f"\n🎉 版本号已成功更新为 {new_version}")
         print("\n下一步建议:")
-        print("1. 提交更改: git add . && git commit -m 'Bump version to {}'".format(new_version))
+        print("1. 提交更改: git add . && git commit -m 'version: Bump version to {}'".format(new_version))
         print("2. 创建标签: git tag v{}".format(new_version))
         print("3. 推送更改: git push && git push --tags")
         

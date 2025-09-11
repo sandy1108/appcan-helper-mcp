@@ -17,7 +17,7 @@ class AppCanDocsUtility:
     """AppCan 文档查询工具类"""
     
     BASE_URL = "https://newdocx.appcan.cn"
-    CACHE_DIR = "cache"
+    CACHE_DIR = ".appcan/cache"
     CACHE_EXPIRY = 24 * 60 * 60  # 1天缓存
     MAX_CONTENT_LENGTH = 50000  # 50KB最大内容长度
     PAGE_SIZE = 15000  # 每页15KB

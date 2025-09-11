@@ -37,6 +37,21 @@ python scripts/update_version.py 1.2.0
 - 使 scripts 目录成为一个 Python 包
 - 允许其他模块导入 scripts 目录中的脚本
 
+## 版本管理策略
+
+### 静态版本号
+项目采用静态版本号管理策略，直接在 pyproject.toml 中定义版本号，而不是使用 setuptools_scm 动态生成。这样做的好处是：
+
+1. **PyPI 兼容性**: 避免因本地版本标识符导致的 PyPI 上传问题
+2. **版本一致性**: 确保所有包文件使用相同的版本号格式
+3. **可预测性**: 版本号完全由开发者控制，不会因 Git 状态而变化
+
+### 统一版本号更新
+通过 update_version.py 脚本统一管理所有位置的版本号更新，确保一致性：
+- pyproject.toml: `version = "x.y.z"`
+- src/appcan_helper_mcp/__init__.py: `__version__ = "x.y.z"`
+- manifest.json: `"version": "x.y.z"`
+
 ## 使用建议
 
 1. **版本号管理**: 
@@ -63,3 +78,5 @@ python scripts/update_version.py 1.2.0
 1. 运行脚本前请确保已激活项目的虚拟环境
 2. 确保有足够的文件写入权限
 3. 建议在版本控制系统中提交更改前运行此脚本
+4. 发布到 PyPI 前请确保使用静态版本号而非动态生成的版本号
+5. 脚本会自动更新所有相关文件中的版本号，无需手动修改

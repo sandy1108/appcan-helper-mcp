@@ -14,9 +14,9 @@ def update_pyproject_toml(version):
     pyproject_path = Path("pyproject.toml")
     content = pyproject_path.read_text(encoding="utf-8")
     
-    # 更新版本号
+    # 更新静态版本号
     content = re.sub(
-        r'version = \{attr = "appcan_helper_mcp\.__version__"\}',
+        r'version = ".*"',
         f'version = "{version}"',
         content
     )

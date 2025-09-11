@@ -21,7 +21,7 @@ appcan-helper-mcp = "appcan_helper_mcp.server:main"
 - `appcan_helper_mcp.server`：Python 模块路径（注意：现在使用正式的 server.py）
 - `main`：模块中的函数名
 
-#### 方式二：`project.entry-points`
+#### 方式二：`project.entry-points`（项目中未使用）
 ```toml
 [project.entry-points."fastmcp.servers"]
 appcan-helper = "appcan_helper_mcp.server:mcp"
@@ -31,6 +31,8 @@ appcan-helper = "appcan_helper_mcp.server:mcp"
 - `fastmcp.servers`：入口点组（MCP 框架可能会扫描这个组）
 - `appcan-helper`：服务标识符
 - `mcp`：指向 server.py 中的 mcp 对象
+
+> ⚠️ 注意：当前项目实际只使用了 `project.scripts` 方式，这种方式已足够满足需求。
 
 ## 🏠 标准 src 包结构
 
@@ -67,7 +69,7 @@ appcan-helper-mcp/
 uv pip install build twine
 
 # 构建包
-python -m build
+uv build
 
 # 本地安装测试
 uv pip install -e .
@@ -79,10 +81,10 @@ appcan-helper-mcp
 ### 2. 发布到 PyPI
 ```bash
 # 构建发布包
-python -m build
+uv build
 
 # 上传到 PyPI（需要账号）
-python -m twine upload dist/*
+uvx twine upload dist/*
 ```
 
 ### 3. 用户使用
@@ -168,10 +170,10 @@ if __name__ == "__main__":
 ### 🚀 推荐的运行方式
 ```bash
 # 1. 安装开发版本
-ev pip install -e .
+uv pip install -e .
 
 # 2. 使用模块运行（推荐）
-python -m appcan_helper_mcp.server
+uv run python -m appcan_helper_mcp.server
 
 # 3. 使用命令行工具
 appcan-helper-mcp

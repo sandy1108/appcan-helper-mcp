@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=61.0", "wheel", "setuptools_scm>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "appcan-helper-mcp"
-version = "1.0.0"
+dynamic = ["version"]
 description = "AppCan Helper MCP Server - 提供 AppCan 开发规则以及官方文档查询功能"
 authors = [
     {name = "zhangyipeng", email = "sandy1108@163.com"}
@@ -51,3 +51,5 @@ include = ["appcan_helper_mcp*"]
 
 [tool.setuptools.package-data]
 "*" = ["*.md", "*.txt"]
+
+[tool.setuptools_scm]

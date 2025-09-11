@@ -99,6 +99,26 @@ fastmcp run appcan_helper_mcp.server:mcp
 python test/test_client.py
 ```
 
+## 版本管理
+
+### 统一版本号管理
+项目采用统一的版本号管理策略，只需修改一个地方即可更新所有位置的版本号：
+
+```bash
+# 使用提供的脚本更新版本号
+python scripts/update_version.py 1.2.0
+
+# 或使用 Makefile 命令（需要安装 make）
+make bump-patch  # 修订版本号升级 (1.0.0 -> 1.0.1)
+make bump-minor  # 次版本号升级 (1.0.0 -> 1.1.0)
+make bump-major  # 主版本号升级 (1.0.0 -> 2.0.0)
+```
+
+版本号遵循 [语义化版本控制规范](https://semver.org/lang/zh-CN/)：
+- 主版本号(MAJOR)：当你做了不兼容的 API 修改
+- 次版本号(MINOR)：当你做了向下兼容的功能性新增
+- 修订号(PATCH)：当你做了向下兼容的问题修正
+
 ## AppCan 文档查询功能详解
 
 ### 🔍 搜索功能
